@@ -26,6 +26,7 @@ import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import androidx.core.os.BundleCompat;
 import androidx.fragment.app.Fragment;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.Loader;
@@ -192,7 +193,7 @@ public class PhotoViewFragment extends Fragment implements
         if (bundle == null) {
             return;
         }
-        mIntent = bundle.getParcelable(ARG_INTENT);
+        mIntent = BundleCompat.getParcelable(bundle, ARG_INTENT, Intent.class);
         mDisplayThumbsFullScreen = mIntent.getBooleanExtra(
                 Intents.EXTRA_DISPLAY_THUMBS_FULLSCREEN, false);
 
